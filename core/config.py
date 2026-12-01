@@ -11,6 +11,10 @@ def ensure_env():
         load_dotenv(ROOT / ".env")
         _loaded = True
 
+def live_email_allowed() -> bool:
+    ensure_env()
+    return os.getenv('ALLOW_LIVE_EMAILS', '').strip().lower() in {'1', 'true', 'yes', 'on'}
+
 HUB_TELEGRAM = os.getenv('HUB_TELEGRAM_PATH', 'D:/hub_telegram')
 
 def set_env_var(key, value):

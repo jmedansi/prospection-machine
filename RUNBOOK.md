@@ -16,6 +16,13 @@ Guide opérationnel. Les règles normatives vivent dans `AGENTS.md` — ici c'es
 | UI v2 (V6) | `/` → `views/dashboard_v6.html` + `js/modules/v6_shell.js` (shell v2-only) |
 | UI v5 (archive) | `/legacy` → `views/dashboard_v5.html` + `js/modules/dashboard_core.js` (maintenance seulement) |
 
+### Verrou d'urgence des envois
+
+`ALLOW_LIVE_EMAILS=0` (valeur par défaut) bloque les envois SMTP, Resend et Brevo,
+y compris les alertes et scripts de diagnostic. Ne le passer à `1` qu'après rotation
+des identifiants chez les fournisseurs et autorisation explicite. Ce verrou local ne
+révoque pas un mot de passe ou une clé API déjà copiés : les révoquer dans leurs consoles.
+
 ### UI V6 vs V5 (2026-09-13)
 
 - **V6 (`/`)** : coquille v2-only. Pas de `dashboard_core.js` ; la navigation (`nav`,

@@ -13,7 +13,7 @@ import sqlite3
 from typing import Dict, Any, Optional
 from email.utils import make_msgid
 
-from core.config import ensure_env
+from core.config import ensure_env, live_email_allowed
 # Chargement du .env (dossier parent)
 ensure_env()
 
@@ -97,7 +97,7 @@ def send_prospecting_email(
             "erreur": None
         }
 
-    if not os.getenv('ALLOW_LIVE_EMAILS', '').strip().lower() in {'1', 'true', 'yes', 'on'}:
+    if not live_email_allowed():
         msg = 'Envoi de mail réel désactivé par sécurité. Définir ALLOW_LIVE_EMAILS=1 pour l’autoriser explicitement.'
         logger.error(msg)
         return {"success": False, "statut": "envoi_bloque", "message_id": None, "erreur": msg}

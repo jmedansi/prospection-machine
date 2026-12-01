@@ -8,16 +8,20 @@ import os
 import sys
 import json
 import requests
-from core.config import ensure_env
+from core.config import ensure_env, live_email_allowed
 # Charger le .env depuis la racine du projet
 ensure_env()
+
+if not live_email_allowed():
+    print("Envoi désactivé par ALLOW_LIVE_EMAILS.")
+    sys.exit(0)
 
 brevo_key    = os.getenv("BREVO_API_KEY")
 sender_email = os.getenv("BREVO_SENDER_EMAIL")
 sender_name  = os.getenv("BREVO_SENDER_NAME")
 
 print("\n=== DIAGNOSTIC BREVO ===\n")
-print(f"BREVO_API_KEY     : {'...'+brevo_key[-8:] if brevo_key else '❌ MANQUANTE'}")
+print(f"BREVO_API_KEY     : {'configurée' if brevo_key else '❌ MANQUANTE'}")
 print(f"BREVO_SENDER_EMAIL: {sender_email or '❌ MANQUANTE'}")
 print(f"BREVO_SENDER_NAME : {sender_name or '❌ MANQUANTE'}")
 print()

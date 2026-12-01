@@ -16,19 +16,13 @@ qui enregistre les events prospect_events.
 """
 import json
 import logging
-import os
 
 from database.connection import get_conn
+from core.config import live_email_allowed
 
 logger = logging.getLogger(__name__)
 
 BACKENDS = ('smtp', 'resend')
-
-
-def live_email_allowed() -> bool:
-    """Bloque tout envoi réel par défaut : une autorisation explicite est requise."""
-    value = os.getenv('ALLOW_LIVE_EMAILS', '').strip().lower()
-    return value in {'1', 'true', 'yes', 'on'}
 
 
 def get_global_backend() -> str:

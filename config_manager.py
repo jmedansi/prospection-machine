@@ -12,7 +12,7 @@ import requests
 from datetime import date, datetime
 from typing import Dict, Any, List, Optional
 
-from core.config import ensure_env
+from core.config import ensure_env, live_email_allowed
 import gspread
 from google.oauth2.service_account import Credentials
 
@@ -354,6 +354,10 @@ def get_status_report() -> Dict[str, Any]:
 
 def _send_alert_email(message: str) -> None:
     """Envoie une alerte email via Resend quand tous les quotas sont épuisés."""
+    if not live_email_allowed():
+        logger.error("Envoi de mail réel désactivé par sécurité; alerte non envoyée.")
+        return
+
     try:
         config = get_config()
         resend_key = config.get("resend_key")

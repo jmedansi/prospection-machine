@@ -2,6 +2,7 @@ import time
 import requests
 from typing import Tuple, Optional
 from envoi.email_tracking_service import EmailTrackingService
+from core.config import live_email_allowed
 
 class ResendSenderWithRetry:
     def __init__(self, api_key: str, db_path: str, max_retries: int = 3):
@@ -13,6 +14,9 @@ class ResendSenderWithRetry:
     
     def _send_via_api(self, from_email: str, email: str, subject: str, html_body: str, reply_to: str = None) -> Tuple[bool, dict]:
         """Envoie via l'API Resend."""
+        if not live_email_allowed():
+            return False, {"error": "envoi_bloque"}
+
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json"
@@ -45,6 +49,9 @@ class ResendSenderWithRetry:
         Envoyer un email avec retry automatique.
         Retourne: (success: bool, message_id_or_error: str)
         """
+        if not live_email_allowed():
+            return False, "envoi_bloque"
+
         last_error = None
         for attempt in range(1, self.max_retries + 1):
             try:

@@ -11,7 +11,7 @@ import logging
 import requests
 from typing import Dict, Any, Optional
 
-from core.config import ensure_env
+from core.config import ensure_env, live_email_allowed
 # Chargement du .env (dossier parent, c-à-d la racine du projet)
 ensure_env()
 
@@ -64,6 +64,11 @@ def send_prospecting_email(
     if dry_run:
         print(f"[DRY RUN BREVO] À : {prospect_email}")
         return {"success": True, "statut": "dry_run", "message_id": "dry_run_id", "erreur": None}
+
+    if not live_email_allowed():
+        msg = "Envoi de mail réel désactivé par sécurité."
+        logger.error(msg)
+        return {"success": False, "statut": "envoi_bloque", "message_id": None, "erreur": msg}
 
     # --- Lecture des clés depuis .env ---
     brevo_key   = os.getenv("BREVO_API_KEY")
